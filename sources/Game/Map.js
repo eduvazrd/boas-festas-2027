@@ -1,5 +1,6 @@
 import { clamp } from 'three/src/math/MathUtils.js'
 import { Game } from './Game.js'
+import { GIFT_POSITIONS } from '../data/posicoes.js'
 
 export class Map
 {
@@ -20,6 +21,7 @@ export class Map
                 this.init()
 
             this.texture.update()
+            this.gifts.update()
         })
     }
 
@@ -28,6 +30,7 @@ export class Map
         this.initiated = true
         
         this.setLocations()
+        this.setGifts()
         this.setPlayer()
         this.setTexture()
 
@@ -84,6 +87,33 @@ export class Map
         }
     }
     
+    // Só os presentes que faltam. São uma dica: clicar neles não leva até lá.
+    setGifts()
+    {
+        this.gifts = {}
+        this.gifts.elements = GIFT_POSITIONS.map((position, id) =>
+        {
+            const { x, y } = this.worldToMap(position)
+            const element = document.createElement('div')
+            element.classList.add('gift')
+            element.dataset.id = id
+            element.style.left = `${x * 100}%`
+            element.style.top = `${y * 100}%`
+            this.element.append(element)
+
+            return element
+        })
+
+        this.gifts.update = () =>
+        {
+            const { groups } = this.game.achievements
+            const found = groups.get('gifts').progress
+            const isTreeLit = groups.get('treeLit').progress > 0
+
+            this.gifts.elements.forEach((element, id) => element.classList.toggle('is-found', isTreeLit || found.has(id)))
+        }
+    }
+
     setPlayer()
     {
         this.player = {}

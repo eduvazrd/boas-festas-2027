@@ -260,6 +260,32 @@
                 top -20px
                 left -20px
     
+    // Presente que ainda falta achar
+    .gift
+        --size 30px
+        position absolute
+        width var(--size)
+        height var(--size)
+        margin-top calc(var(--size) / -2)
+        margin-left calc(var(--size) / -2)
+        background url('../ui/map/gift.svg') center / contain no-repeat
+        filter drop-shadow(0 0 3px #251f2b)
+        pointer-events none
+
+        @media only screen and (max-width 800px)
+            --size 24px
+
+        @media only screen and (max-width 520px)
+            --size 18px
+
+        // Na tela pequena, este ficaria atrás do nome "Linha do tempo"
+        &[data-id="1"]
+            @media only screen and (max-width 520px)
+                margin-top 4px
+
+        &.is-found
+            display none
+
     .location
         --size 40px
         position absolute
