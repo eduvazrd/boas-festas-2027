@@ -789,7 +789,8 @@ export class Audio
                 }
 
                 // Howler enfileira chamadas de som ainda não carregado: a fila cresceria sem fim
-                if(item.howl.state() !== 'loaded')
+                // Com o som bloqueado pelo navegador, o Howler enfileira cada ajuste e estoura a pilha quando libera
+                if(item.howl.state() !== 'loaded' || item.howl._playLock)
                     continue
 
                 // Positional and distance fade

@@ -15,5 +15,6 @@ export default
     [ 'distanceDriven',    'Estrada longa',       'Dirija <strong>5 km</strong> no total.',              5 ],
     [ 'invites',           'Portal aberto',       'Veja os <strong>5</strong> convites sobre IA.',       5, true ],
     [ 'fireworks',         'Contagem regressiva', 'Solte os fogos.',                                     1 ],
-    [ 'allDone',           'Feliz 2027!',         'Complete as outras 14.',                              1 ],
+    [ 'monster',           'Modo Monster',        'Beba <strong>5</strong> energéticos e ligue o turbo.', 1 ],
+    [ 'allDone',           'Feliz 2027!',         'Complete as outras 15.',                              1 ],
 ]

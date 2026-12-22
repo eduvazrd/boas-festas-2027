@@ -16,6 +16,8 @@ export class PhysicsVehicle
         this.boostMultiplier = 2
         this.topSpeed = 5
         this.topSpeedBoost = 40
+        this.turboTopSpeed = 62
+        this.turboPush = 14
         this.brakeAmplitude = 35
         this.idleBrake = 0.06
         this.reverseBrake = 0.4
@@ -457,7 +459,8 @@ export class PhysicsVehicle
     updatePrePhysics()
     {
         // Engine force
-        const topSpeed = lerp(this.topSpeed, this.topSpeedBoost, this.game.player.boosting)
+        const isTurbo = this.game.player.turbo > 0
+        const topSpeed = lerp(this.topSpeed, this.topSpeedBoost, this.game.player.boosting) + (isTurbo ? this.turboTopSpeed - this.topSpeedBoost : 0)
         const overflowSpeed = Math.max(0, this.speed - topSpeed)
         let engineForce = (this.game.player.accelerating * (1 + this.game.player.boosting * this.boostMultiplier)) * this.engineForceAmplitude / (1 + overflowSpeed) * this.game.ticker.deltaScaled
 
@@ -480,6 +483,13 @@ export class PhysicsVehicle
         }
 
         brake *= this.brakeAmplitude * this.game.ticker.deltaScaled
+
+        // Turbo: empurra pelo centro do carro. Mais força nas rodas faria o carro empinar e tombar
+        if(isTurbo && engineForce !== 0 && overflowSpeed === 0 && this.wheels.inContactCount >= 2)
+        {
+            const push = this.game.player.accelerating * this.turboPush * this.chassis.mass * this.game.ticker.deltaScaled
+            this.chassis.physical.body.applyImpulse({ x: this.forward.x * push, y: 0, z: this.forward.z * push }, true)
+        }
 
         // Steer
         const steer = this.game.player.steering * this.steeringAmplitude

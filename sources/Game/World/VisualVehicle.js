@@ -518,6 +518,7 @@ export class VisualVehicle
         }
 
         // Boost trails
+        this.boostTrails.instance.turbo.value = this.game.player.turbo > 0 ? 1 : 0
         const trailAlpha = physicalVehicle.goingForward && this.game.player.boosting && this.game.player.accelerating > 0 ? 1 : 0
         this.boostTrails.leftReference.getWorldPosition(this.boostTrails.left.position)
         this.boostTrails.left.alpha = trailAlpha

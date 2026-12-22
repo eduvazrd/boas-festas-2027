@@ -10,6 +10,7 @@ import { Snow } from './Snow.js'
 import { ThankLights } from './ThankLights.js'
 import { Christmas } from './Christmas.js'
 import { Fireworks } from './Fireworks.js'
+import { MonsterStand } from './MonsterStand.js'
 import { VisualVehicle } from './VisualVehicle.js'
 import { Flowers } from './Flowers.js'
 import { Bricks } from './Bricks.js'
@@ -71,6 +72,7 @@ export class World
             this.areas = new Areas()
             this.christmas = new Christmas()
             this.fireworks = new Fireworks()
+            this.monsterStand = new MonsterStand()
         }
         else if(step === 2)
         {

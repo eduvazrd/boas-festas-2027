@@ -1136,6 +1136,9 @@ export class CircuitArea extends Area
         // State
         this.state = CircuitArea.STATE_STARTING
 
+        // Corrida justa: o turbo do energético não vale na pista
+        this.game.player.turbo = 0
+
         // Interactive point
         this.interactivePoint.hide()
 

@@ -10,10 +10,12 @@ export const GIFT_POSITIONS = [
     { x: 51, z: -9 },
     { x: 67, z: 68 },
     { x: 32, z: 55 },
-    { x: -2, z: 30 },
+    { x: -11.25, z: 0.7 }, // No meio da pista, na linha de largada
     { x: 64, z: 14 },
     { x: -2, z: -48 },
 ]
+
+export const MONSTER_POSITION = { x: 46.5, z: -16.5 }
 
 // Uma por agradecimento, na mesma ordem de textos.js
 export const THANK_POSITIONS = [

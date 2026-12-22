@@ -18,6 +18,7 @@ export class Player
         this.state = Player.STATE_DEFAULT
         this.accelerating = 0
         this.steering = 0
+        this.turbo = 0 // Segundos que restam
         this.boosting = 0
         this.braking = 0
         this.suspensions = ['low', 'low', 'low', 'low']
@@ -476,12 +477,19 @@ export class Player
         this.game.achievements.addProgress('honk')
     }
 
+    // Turbo do energético: acelera forte sem segurar nada, por alguns segundos
+    startTurbo(duration)
+    {
+        this.turbo = duration
+    }
+
     updatePrePhysics()
     {
         this.accelerating = 0
         this.steering = 0
         this.boosting = 0
         this.braking = 0
+        this.turbo = Math.max(0, this.turbo - this.game.ticker.delta) // Tempo real: o do jogo corre em dobro
 
         if(this.state !== Player.STATE_DEFAULT)
             return
@@ -498,7 +506,7 @@ export class Player
         /**
          * Boosting
          */
-        if(this.game.inputs.actions.get('boost').active)
+        if(this.game.inputs.actions.get('boost').active || this.turbo > 0)
             this.boosting = 1
 
         /**

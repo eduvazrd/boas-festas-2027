@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { Game } from './Game.js'
+import { MONSTER_POSITION } from '../data/posicoes.js'
 
 export class Respawns
 {
@@ -35,6 +36,13 @@ export class Respawns
 
             this.items.set(name, item)
         }
+
+        // Este não vem do modelo: em frente ao quiosque, olhando para ele
+        this.items.set('monster', {
+            name: 'monster',
+            position: new THREE.Vector3(MONSTER_POSITION.x + 4.4, 4, MONSTER_POSITION.z + 4.1),
+            rotation: Math.PI * 0.75
+        })
     }
 
     getByName(name)

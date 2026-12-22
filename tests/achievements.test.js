@@ -19,6 +19,7 @@ const criteria = [
     [ 'distanceDriven', 5 ],
     [ 'invites', 5, true ],
     [ 'fireworks', 1 ],
+    [ 'monster', 1 ],
 ]
 
 const create = () => createAchievementRules(definitions)
@@ -31,7 +32,7 @@ const complete = (rules, [ name, total, unique ]) =>
     return rules.setProgress(name, total)
 }
 
-test('são exatamente as 15 conquistas, na ordem da spec', () =>
+test('são exatamente as 16 conquistas, na ordem da spec', () =>
 {
     assert.deepEqual(definitions.map(item => item[0]), [ ...criteria.map(item => item[0]), ALL_DONE ])
 })
@@ -67,7 +68,7 @@ test('trenó turbo exige menos de 30 s', () =>
     assert.equal(isFastFinish(NaN), false)
 })
 
-test(`${ALL_DONE}: só com as outras 14 completas`, () =>
+test(`${ALL_DONE}: só com as outras 15 completas`, () =>
 {
     const rules = create()
 
@@ -77,8 +78,8 @@ test(`${ALL_DONE}: só com as outras 14 completas`, () =>
         complete(rules, criterion)
 
     assert.equal(rules.isAchieved(ALL_DONE), false)
-    assert.deepEqual(complete(rules, criteria.at(-1)).unlocked, [ 'fireworks', ALL_DONE ])
-    assert.equal(rules.getAchievedCount(), 15)
+    assert.deepEqual(complete(rules, criteria.at(-1)).unlocked, [ 'monster', ALL_DONE ])
+    assert.equal(rules.getAchievedCount(), 16)
 })
 
 test('o mesmo id não conta duas vezes', () =>
@@ -153,7 +154,7 @@ test('zerar volta cada grupo ao tipo certo', () =>
     assert.equal(rules.getAchievedCount(), 0)
 })
 
-test('as 6 recompensas são alcançáveis entre 0 e 15', () =>
+test('as 6 recompensas são alcançáveis entre 0 e 16', () =>
 {
-    assert.deepEqual(getRewardThresholds(6, create().totalCount), [ 0, 3, 6, 9, 12, 15 ])
+    assert.deepEqual(getRewardThresholds(6, create().totalCount), [ 0, 3, 6, 10, 13, 16 ])
 })

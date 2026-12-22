@@ -49,3 +49,10 @@ export const final = {
     texto: 'Que venha um ano com saúde, gente boa e muitas oportunidades. Obrigado por fazer parte da minha história.',
     assinatura: 'Edu Vaz',
 }
+
+export const monster = {
+    nome: 'MONSTER',
+    acao: 'Beber Monster',
+    turboTitulo: 'Modo Monster!',
+    turboTexto: 'Turbo ligado por 10 segundos. Segura o volante!',
+}

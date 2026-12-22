@@ -51,6 +51,7 @@ export class Map
             { name: 'Árvore<br /> de Natal', respawnName: 'tree', offset: { x: 0, y: 0.002 } },
             { name: 'Biscoitos', respawnName: 'cookie', offset: { x: -0.019, y: 0.019 } },
             { name: 'Largada', respawnName: 'landing', offset: { x: 0.01, y: -0.031 } },
+            { name: 'Monster', respawnName: 'monster', offset: { x: 0, y: -0.045 }, icon: 'ui/map/can.svg' },
             { name: 'Portal 2027', respawnName: 'projects', offset: { x: 0, y: -0.004 } },
         ]
 
@@ -61,7 +62,7 @@ export class Map
 
             // HTML
             const html = /* html */`
-                <div class="pin"></div>
+                ${item.icon ? `<img class="icon" src="${item.icon}" alt="">` : '<div class="pin"></div>'}
                 <div class="name-container">
                     <div class="name">${item.name}</div>
                 </div>

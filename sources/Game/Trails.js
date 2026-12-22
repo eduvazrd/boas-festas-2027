@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu'
 import { Game } from './Game.js'
-import { attribute, cross, dot, float, Fn, mat3, modelViewMatrix, positionGeometry, texture, uniform, vec2, vec3, vec4 } from 'three/tsl'
+import { attribute, color, cross, dot, float, Fn, mat3, mix, modelViewMatrix, positionGeometry, texture, uniform, vec2, vec3, vec4 } from 'three/tsl'
 
 const getRotationMatrix = Fn(([u, v]) =>
 {
@@ -40,6 +40,7 @@ export class Trails
         this.distanceThrottle = 0.4
         this.emissiveMultiplier = uniform(5)
         this.fresnelOffset = uniform(0.25)
+        this.turbo = uniform(0) // 1 deixa o rastro verde
         this.decay = 0.2
         this.items = []
 
@@ -127,7 +128,9 @@ export class Trails
             )
             const baseColor = texture(this.game.materials.gradientTexture, gradientUv).rgb.mul(this.emissiveMultiplier)
             
-            return vec4(vec3(baseColor), ratio.oneMinus().mul(alpha))
+            const trailColor = mix(vec3(baseColor), color('#7dff2b').mul(2.2), this.turbo)
+            
+            return vec4(trailColor, ratio.oneMinus().mul(alpha))
         })()
         item.mesh = new THREE.Mesh(this.geometry, material)
         item.mesh.renderOrder = 1
