@@ -3,7 +3,7 @@ export default
 [
     [ 'landingLeave',      'Pé na estrada',       'Saia da largada.',                                    1 ],
     [ 'gifts',             'Ajudante do Noel',    'Ache os <strong>10</strong> presentes.',              10, true ],
-    [ 'treeLit',           'Acende a árvore',     'Entregue os 10 presentes na árvore.',                 1 ],
+    [ 'treeLit',           'Acende a árvore',     'Ache os 10 presentes e vá até a árvore.',                 1 ],
     [ 'cookie',            'Fornada',             'Pegue <strong>10</strong> biscoitos.',                10 ],
     [ 'thanks',            'Carta por carta',     'Leia os <strong>8</strong> agradecimentos.',          8, true ],
     [ 'areas',             'Volta completa',      'Visite as <strong>7</strong> áreas.',                 7, true ],

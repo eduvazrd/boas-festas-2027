@@ -4,13 +4,17 @@ import gsap from 'gsap'
 import { Game } from '../Game.js'
 import { InstancedGroup } from '../InstancedGroup.js'
 import { MeshDefaultMaterial } from '../Materials/MeshDefaultMaterial.js'
+import { Menu } from '../Menu.js'
+import { Modals } from '../Modals.js'
 import { showMessage, showNotice } from '../utilities/messages.js'
+import { Santa } from './Santa.js'
 import { natal } from '../../data/textos.js'
 import { GIFT_POSITIONS, TREE_POSITION } from '../../data/posicoes.js'
 
 const GIFT_SCALE = 0.7
+const DELIVERED_SCALE = GIFT_SCALE * 0.65
 const GIFT_REACH = 2.4
-const TREE_REACH = 5
+const TREE_REACH = 7
 const TREE_TOP = 6.1
 
 const createStarGeometry = (radius, depth) =>
@@ -28,7 +32,8 @@ const createStarGeometry = (radius, depth) =>
     return geometry
 }
 
-// Presentes espalhados pelo mapa e a árvore que acende quando os 10 são entregues.
+// Presentes espalhados pelo mapa: cada um achado vai para o pé da árvore, que acende na visita com os 10.
+// Com a árvore acesa, toda nova visita chama o Papai Noel.
 // O que já foi achado mora nas conquistas, então "Zerar conquistas" também devolve os presentes.
 export class Christmas
 {
@@ -39,6 +44,7 @@ export class Christmas
         this.setSounds()
         this.setTree()
         this.setGifts()
+        this.santa = new Santa()
         this.restore()
 
         this.game.achievements.events.on('reset', () => this.restore())
@@ -170,7 +176,7 @@ export class Christmas
 
         this.gifts = GIFT_POSITIONS.map(({ x, z }, id) =>
         {
-            // Lugar em volta da árvore, depois da entrega
+            // Lugar em volta da árvore, depois de achado
             const angle = id / GIFT_POSITIONS.length * Math.PI * 2 + 0.4
             const radius = 2.6 + (id % 2) * 0.7
 
@@ -200,9 +206,9 @@ export class Christmas
             gsap.killTweensOf([ reference.position, reference.rotation, reference.scale ])
 
             gift.collected = lit || this.found.has(gift.id)
-            reference.position.copy(lit ? gift.deliveredPosition : gift.position)
+            reference.position.copy(gift.collected ? gift.deliveredPosition : gift.position)
             reference.rotation.set(0, gift.id, 0)
-            reference.scale.setScalar(lit ? GIFT_SCALE * 0.65 : gift.collected ? 0.0001 : GIFT_SCALE)
+            reference.scale.setScalar(gift.collected ? DELIVERED_SCALE : GIFT_SCALE)
             reference.needsUpdate = true
         }
     }
@@ -214,7 +220,7 @@ export class Christmas
         const { reference } = gift
         const markForUpdate = () => { reference.needsUpdate = true }
         gsap.to(reference.position, { y: 3.5, duration: 0.8, ease: 'back.in(1.5)', onUpdate: markForUpdate })
-        gsap.to(reference.scale, { x: 0.0001, y: 0.0001, z: 0.0001, duration: 0.8, ease: 'power3.in', onUpdate: markForUpdate })
+        gsap.to(reference.scale, { x: 0.0001, y: 0.0001, z: 0.0001, duration: 0.8, ease: 'power3.in', onUpdate: markForUpdate, onComplete: () => this.deliver(gift) })
 
         this.game.world.confetti.pop(gift.position.clone(), 2, 4)
         this.game.achievements.setProgress('gifts', gift.id)
@@ -225,10 +231,25 @@ export class Christmas
         showNotice('Presente de Natal', count === total ? natal.todosPresentes : natal.presente(count, total))
     }
 
+    // Reaparece no pé da árvore
+    deliver({ reference, deliveredPosition })
+    {
+        reference.position.copy(deliveredPosition)
+        gsap.to(reference.scale, {
+            x: DELIVERED_SCALE, y: DELIVERED_SCALE, z: DELIVERED_SCALE,
+            duration: 0.6,
+            ease: 'back.out(2.5)',
+            onUpdate: () => { reference.needsUpdate = true }
+        })
+    }
+
     visitTree()
     {
         if(this.isLit)
+        {
+            this.santa.fly()
             return
+        }
 
         const missing = this.gifts.length - this.found.size
 
@@ -250,20 +271,34 @@ export class Christmas
 
         for(const { id, reference, deliveredPosition } of this.gifts)
         {
-            const scale = GIFT_SCALE * 0.65
-            reference.position.copy(deliveredPosition)
+            // Um pulinho de cada presente, em sequência. O tween por cima cobre quem ainda estava a caminho.
             gsap.killTweensOf([ reference.position, reference.scale ])
-            gsap.to(reference.scale, {
-                x: scale, y: scale, z: scale,
-                duration: 0.6,
+            reference.scale.setScalar(DELIVERED_SCALE)
+            gsap.fromTo(reference.position, { ...deliveredPosition }, {
+                y: deliveredPosition.y + 0.9,
+                duration: 0.3,
                 delay: 0.3 + id * 0.12,
-                ease: 'back.out(2.5)',
+                ease: 'power2.out',
+                repeat: 1,
+                yoyo: true,
                 onUpdate: () => { reference.needsUpdate = true }
             })
         }
 
         gsap.delayedCall(1.6, () => this.game.world.confetti.pop(this.tree.position.clone(), 6, 8))
-        gsap.delayedCall(3.5, () => showMessage({ titulo: natal.arvoreTitulo, texto: natal.arvoreTexto }))
+        gsap.delayedCall(2.4, () => this.santa.fly(() => this.showTreeMessage()))
+    }
+
+    showTreeMessage()
+    {
+        // Não passa por cima de um menu ou modal aberto
+        if(this.game.menu.state !== Menu.CLOSED || this.game.modals.state !== Modals.CLOSED)
+        {
+            gsap.delayedCall(0.5, () => this.showTreeMessage())
+            return
+        }
+
+        showMessage({ titulo: natal.arvoreTitulo, texto: natal.arvoreTexto })
     }
 
     update()

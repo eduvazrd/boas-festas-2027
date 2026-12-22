@@ -35,9 +35,10 @@ export const convites = [
 ]
 
 export const natal = {
-    presente: (atual, total) => `Presente ${atual} de ${total}. A árvore está esperando!`,
-    todosPresentes: 'Você achou todos! Agora leve os presentes até a árvore.',
+    presente: (atual, total) => `Presente ${atual} de ${total}. Ele já está na árvore!`,
+    todosPresentes: 'Você achou todos! Agora vá até a árvore de Natal.',
     faltamPresentes: (faltam) => faltam === 1 ? 'Falta 1 presente para acender a árvore.' : `Faltam ${faltam} presentes para acender a árvore.`,
+    faixa: 'FELIZ NATAL!',
     arvoreTitulo: 'Feliz Natal!',
     arvoreTexto: 'Que não faltem luz, mesa cheia e gente querida por perto.',
 }
