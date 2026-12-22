@@ -1,0 +1,41 @@
+{
+  "name": "boas-festas-2027",
+  "version": "1.0.0",
+  "description": "Jogo de navegador de fim de ano: um passeio de carro para agradecer 2026 e receber 2027",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "Edu Vaz",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.js\"",
+    "check": "node scripts/check-site.mjs dist"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d": "^0.19.3",
+    "@tweakpane/plugin-camerakit": "^0.3.0",
+    "@tweakpane/plugin-essentials": "^0.2.1",
+    "camera-controls": "^3.1.2",
+    "gsap": "^3.15.1",
+    "howler": "^2.2.4",
+    "normalize-wheel": "^1.0.1",
+    "seedrandom": "^3.0.5",
+    "three": "^0.187.0",
+    "tweakpane": "^4.0.5"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.2.1",
+    "@gltf-transform/extensions": "^4.2.1",
+    "@gltf-transform/functions": "^4.2.1",
+    "draco3dgltf": "^1.5.7",
+    "sharp": "^0.34.5",
+    "stylus": "^0.64.0",
+    "vite": "^8.3.5",
+    "vite-plugin-wasm": "^3.6.0"
+  }
+}

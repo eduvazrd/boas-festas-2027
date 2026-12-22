@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boas festas, com carinho, Edu Vaz</title>
+
+    <meta name="description" content="Um mundinho para explorar de carro, cheio de agradecimentos. Feliz Natal e feliz 2027!">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Boas festas, com carinho, Edu Vaz">
+    <meta name="twitter:description" content="Um mundinho para explorar de carro, cheio de agradecimentos. Feliz Natal e feliz 2027!">
+    <meta name="twitter:image" content="https://eduvazrd.github.io/boas-festas-2027/social/share-image.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://eduvazrd.github.io/boas-festas-2027/">
+    <meta property="og:title" content="Boas festas, com carinho, Edu Vaz">
+    <meta property="og:description" content="Um mundinho para explorar de carro, cheio de agradecimentos. Feliz Natal e feliz 2027!">
+    <meta property="og:image" content="https://eduvazrd.github.io/boas-festas-2027/social/share-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <link rel="stylesheet" href="./style/index.styl">
+
+    <link rel="icon" type="image/svg+xml" href="favicons/favicon.svg">
+</head>
+<body>
+
+    <div class="game">
+        <canvas class="js-canvas"></canvas>
+
+        <!-- Touch buttons -->
+        <div class="js-touch-buttons touch-buttons">
+            <div class="js-overlay overlay"></div>
+            <div class="list">
+                <button data-name="interact" class="js-button interact">Interagir</button>
+                <button data-name="unstuck" class="js-button unstuck">Desvirar</button>
+                <button data-name="previous" aria-label="Anterior" class="js-button previous"></button>
+                <button data-name="next" aria-label="Próximo" class="js-button next"></button>
+                <button data-name="open" aria-label="Abrir" class="js-button open"></button>
+                <button data-name="close" aria-label="Fechar" class="js-button close"></button>
+            </div>
+        </div>
+
+        <!-- Menu trigger -->
+        <button class="js-menu-trigger menu-trigger" aria-label="Abrir menu">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <div class="icon">
+                        <div class="line"></div>
+                        <div class="line"></div>
+                        <div class="line"></div>
+                    </div>
+                </div>
+            </div>
+        </button>
+
+        <!-- Map trigger -->
+        <button class="js-map-trigger map-trigger" aria-label="Abrir mapa">
+            <div class="button-inner">
+                <div class="icon-container">
+                    <img class="map-icon" src="ui/map.svg" loading="lazy">
+                </div>
+            </div>
+        </button>
+
+        <!-- Menu -->
+        <div class="js-menu menu">
+
+            <div class="inner">
+
+                <button class="js-close close">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-navigation navigation">
+
+                    <!-- Intro -->
+                    <button class="js-navigation-item item" data-name="home" aria-label="Início">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/home.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Options -->
+                    <button class="js-navigation-item item" data-name="options" aria-label="Opções">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/gear.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Controls -->
+                    <button class="js-navigation-item item" data-name="controls" aria-label="Controles">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/controls/gamepad.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Achievements -->
+                    <button class="js-navigation-item item" data-name="achievements" aria-label="Conquistas">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/medal.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+
+                    <!-- Circuit -->
+                    <button class="js-navigation-item item" data-name="circuit" aria-label="Circuito">
+                        <div class="button-inner">
+                            <div class="icon-container">
+                                <img src="ui/wheel.svg" loading="lazy">
+                            </div>
+                        </div>
+                    </button>
+                </div>
+
+                <div class="container">
+
+                    <div class="previews js-previews">
+
+                        <div class="js-preview preview home-preview">
+                            <img class="background" src="ui/previews/home.webp" loading="lazy" draggable="false" alt="">
+                        </div>
+
+                        <div class="js-preview preview options-preview">
+                            <img class="background" src="ui/previews/options.webp" loading="lazy" draggable="false" alt="">
+                        </div>
+
+                        <div class="js-preview preview controls-preview">
+                            <img class="background" src="ui/previews/controls.webp" loading="lazy" draggable="false" alt="">
+                        </div>
+
+                        <div class="js-preview preview achievements-preview">
+                            <img class="background" src="ui/previews/achievements.webp" loading="lazy" draggable="false" alt="">
+                        </div>
+
+                        <div class="js-preview preview circuit-preview">
+                            <img class="background" src="ui/previews/circuit.webp" loading="lazy" draggable="false" alt="">
+                        </div>
+
+                    </div>
+
+                    <div class="contents js-contents">
+                        <!-- Home -->
+                        <div class="js-content content home-content">
+                            <div class="content-inner">
+                                <div class="title">Boas festas!</div>
+                                <p class="text">Que bom ter você aqui. Eu sou o <strong>Edu Vaz</strong> e fiz este mundinho para agradecer a quem marcou o meu 2026.</p>
+                                <p class="text">Pegue o carro e explore sem pressa. Cada luz pelo caminho guarda um agradecimento.</p>
+                                <p class="text">Feliz Natal e um ótimo 2027!</p>
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="js-content content options-content">
+                            <div class="content-inner">
+                                <div class="title">Opções</div>
+                                <table class="options">
+                                    <tbody>
+                                        <tr>
+                                            <td>Som</td>
+                                            <td>
+                                                <button class="js-audio-toggle audio-toggle button is-small has-tooltip" aria-label="Ligar ou desligar o som">
+                                                    <div class="tooltip">Liga ou desliga o som</div>
+                                                    <img class="icon icon-audio audio-on" src="ui/audio/audioOn.svg" loading="lazy" alt="">
+                                                    <img class="icon icon-audio audio-off" src="ui/audio/audioOff.svg" loading="lazy" alt="">
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Qualidade</td>
+                                            <td>
+                                                <button class="js-quality-toggle quality-toggle button is-small has-tooltip">
+                                                    <div class="tooltip">Muda o nível dos efeitos visuais</div>
+                                                    <span>Alta</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Estou preso!</td>
+                                            <td>
+                                                <button class="js-respawn button is-small has-tooltip">
+                                                    <div class="tooltip">Leva você ao ponto de retorno mais próximo</div>
+                                                    Reposicionar
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Objetos</td>
+                                            <td>
+                                                <button class="js-reset button is-small has-tooltip">
+                                                    <div class="tooltip">Coloca todos os objetos de volta no lugar</div>
+                                                    Arrumar
+                                                </button>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>Gráficos</td>
+                                            <td>
+                                                <button class="js-renderer button is-small is-disabled is-success has-tooltip">
+                                                    <div class="js-tooltip tooltip">A melhor opção para desempenho</div>
+                                                    <span>WebGPU</span>
+                                                </button>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="js-content content controls-content">
+                            <div class="content-inner">
+                                <div class="js-tabs tabs">
+                                    <div class="js-tabs-navigation tabs-navigation">
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="mouse-keyboard">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-mouse-keyboard"></span>
+                                            </span>
+                                            <span class="label">Mouse e teclado</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="touch">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-touch"></span>
+                                            </span>
+                                            <span class="label">Toque</span>
+                                        </button>
+                                        <button class="js-tabs-navigation-item tab" data-tabs-name="gamepad">
+                                            <div class="active-background"></div>
+                                            <span class="icon-container">
+                                                <span class="icon icon-gamepad"></span>
+                                            </span>
+                                            <span class="label">Controle</span>
+                                        </button>
+                                    </div>
+                                    <div class="js-tabs-content text text-small tabs-content">
+
+                                        <!-- Mouse / Keyboard -->
+                                        <div class="js-tabs-content-item tabs-content-item mouse-keyboard" data-tabs-name="mouse-keyboard" data-tabs-default>
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">WASD</span> ou <span class="key">SETAS</span></td>
+                                                            <td>Dirigir</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">SHIFT</span></td>
+                                                            <td>Turbo</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">CTRL ESQ.</span> ou <span class="key">B</span></td>
+                                                            <td>Frear</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">ESPAÇO</span></td>
+                                                            <td>Pular</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">ENTER</span></td>
+                                                            <td>Interagir</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">M</span></td>
+                                                            <td>Mapa</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">L</span></td>
+                                                            <td>Silenciar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">R</span></td>
+                                                            <td>Reposicionar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">TECLADO NUMÉRICO</span></td>
+                                                            <td>Suspensão hidráulica</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">CLICAR E ARRASTAR</span></td>
+                                                            <td>Mover a câmera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">H</span></td>
+                                                            <td>Buzinar</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Toque -->
+                                        <div class="js-tabs-content-item tabs-content-item touch" data-tabs-name="touch">
+                                            <div class="js-tabs-content-inner list">
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="key">Um dedo</span></td>
+                                                            <td>Dirigir</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Dois dedos</span></td>
+                                                            <td>Mover a câmera e dar zoom</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Toque no carro</span></td>
+                                                            <td>Pular</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+
+                                        <!-- Gamepad -->
+                                        <div class="js-tabs-content-item tabs-content-item gamepad" data-tabs-name="gamepad">
+                                            <div class="js-tabs-content-inner list">
+                                            
+                                                <table>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">B</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon circle"></span></td>
+                                                            <td>Turbo</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">Y</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon triangle"></span></td>
+                                                            <td>Pular</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">X</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon square"></span></td>
+                                                            <td>Frear</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">A</span>
+                                                                <span class="is-gamepad-button is-playstation is-icon cross"></span></td>
+                                                            <td>Interagir / Sair</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">RT</span>
+                                                                <span class="is-gamepad-button is-playstation key">R2</span></td>
+                                                            <td>Acelerar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">LT</span>
+                                                                <span class="is-gamepad-button is-playstation key">L2</span></td>
+                                                            <td>Dar ré</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="is-gamepad-button is-xbox key">LB / RB</span>
+                                                                <span class="is-gamepad-button is-playstation key">L1 / R1</span></td>
+                                                            <td>Suspensão hidráulica</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Analógico esq.</span></td>
+                                                            <td>Virar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Apertar analógico esq.</span></td>
+                                                            <td>Buzinar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Analógico dir.</span></td>
+                                                            <td>Mover a câmera</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Apertar analógico dir.</span></td>
+                                                            <td>Zoom</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Select</span></td>
+                                                            <td>Reposicionar</td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td><span class="key">Start</span></td>
+                                                            <td>Menu</td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Achievements -->
+                        <div class="js-content content achievements-content">
+                            <div class="content-inner">
+                                <div class="title">Conquistas</div>
+                                <div class="js-global-progress global-progress">
+                                    <span class="ratio"><span class="js-current current"></span> / <span class="js-total total"></span></span>
+                                    <span class="js-time time"></span>
+                                </div>
+                                <div class="rewards-container">
+                                    <div class="title">Recompensas</div>
+                                    <div class="rewards">
+                                        <button class="js-reward reward has-tooltip" data-name="red" data-default>
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/red.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="orange">
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/orange.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="white">
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/white.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="black">
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/black.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="flames">
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/flames.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                        <button class="js-reward reward has-tooltip is-locked" data-name="abyssal">
+                                            <div class="js-tooltip tooltip">Libera com <strong></strong> conquistas</div>
+                                            <img class="picture" src="ui/achievements/rewards/abyssal.webp" loading="lazy" alt="">
+                                            <div class="lock">
+                                                <img class="lock-icon" src="ui/lock.svg" loading="lazy" alt="">
+                                            </div>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="js-items items"></div>
+
+                                <div class="horizontal-group">
+                                
+                                    <button class="js-button-reset button button-reset">
+                                        Zerar conquistas
+                                    </button>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Circuit -->
+                        <div class="js-content content circuit-content">
+                            <div class="content-inner">
+                                <div class="title">Circuito</div>
+                                <p class="text text-align-center">Seu recorde fica salvo neste aparelho.</p>
+
+                                <dl class="times">
+                                    <dt>Recorde</dt>
+                                    <dd class="js-best-time">--:--:---</dd>
+                                    <dt>Última volta</dt>
+                                    <dd class="js-last-time">--:--:---</dd>
+                                </dl>
+
+                                <div class="js-racing-buttons racing-buttons horizontal-group">
+                                    <button class="js-button-restart button">
+                                        <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                        </svg>
+                                        Recomeçar
+                                    </button>
+
+                                    <button class="js-button-end button">
+                                        <svg class="icon icon-flag" width="23" height="20" viewBox="0 0 23 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M0.551758 1.7258C6.55166 -2.27398 11.0001 3.40978 19 1.40953L23 13.4096C15.5952 15.2611 11.6175 10.2589 6.30859 12.6762L8.44824 19.0941L6.55176 19.7269L0.551758 1.7258ZM5.26562 2.00328C4.68209 2.01685 4.07959 2.11674 3.42871 2.37242L6.16309 10.5746C7.17704 10.2014 8.1765 10.0274 9.17188 10.0043C10.8337 9.96566 12.395 10.3531 13.7764 10.7299C15.9783 11.3304 17.9741 11.9562 20.3564 11.806L17.6533 3.69664C13.9491 4.17921 11.0237 3.21654 8.72363 2.58922C7.3553 2.21603 6.29108 1.97952 5.26562 2.00328Z" fill="#ffffff"/>
+                                        </svg>
+                                        Encerrar
+                                    </button>
+                                </div>
+
+                                <div class="horizontal-group controls-group">
+                                    <button class="js-button-controls button">
+                                        <svg class="icon icon-controller" width="34" height="22" viewBox="0 0 34 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M24.9901 0C27.2187 0 29.1912 1.98468 30.0877 3.96582C30.9844 5.94795 33.3919 15.0915 33.9373 17.4551C34.4824 19.8185 30.7556 22.1815 26.5741 22.1816C24.3923 19.6363 22.2847 16.7432 19.8465 15H14.2235C11.7707 16.7432 9.6507 19.6363 7.4559 22.1816C3.24927 22.1816 -0.494655 19.8185 0.053558 17.4551C0.602246 15.0917 3.02451 5.94816 3.9266 3.96582C4.82847 1.98469 6.81257 0.000114396 9.05453 0H24.9901ZM8.85532 2.01074C8.38039 2.06286 7.8363 2.30078 7.27133 2.77344C6.62835 3.31144 6.08313 4.05636 5.74692 4.79492C5.3762 5.61 4.5895 8.20768 3.78403 11.1035C3.19639 13.2162 2.63705 15.345 2.28207 16.7588L2.0018 17.9072C1.9553 18.1081 1.96994 18.5603 2.69711 19.124C3.29365 19.5864 5.2646 20.0018 6.56332 20.1357C6.88401 19.7496 7.20912 19.3522 7.54086 18.9434C8.08227 18.2761 8.64694 17.5798 9.22153 16.9062C10.36 15.5716 11.6783 14.3885 13.1112 13.3701L13.6307 13H20.534L21.0555 13.373C22.4808 14.3921 23.7002 15.5757 24.8319 16.9102C25.4031 17.5837 25.9636 18.2811 26.5018 18.9482C26.83 19.3551 27.1523 19.7504 27.4696 20.1348C28.7512 20 30.7095 19.5872 31.2987 19.1279C32.0175 18.5673 32.0359 18.1133 31.9881 17.9053L31.7098 16.7559C31.3569 15.3419 30.8007 13.2132 30.2166 11.1006C29.4159 8.20421 28.6341 5.60492 28.2655 4.79004C27.9309 4.05089 27.3888 3.30754 26.7508 2.77051C26.1096 2.23085 25.4989 2 24.9901 2H9.05453L8.85532 2.01074ZM12.0096 7H14.0096V9H12.0096V11H10.0096V9H8.00961V7H10.0096V5H12.0096V7ZM24.0096 11H22.0096V9H24.0096V11ZM22.0096 9H20.0096V7H22.0096V9ZM26.0096 9H24.0096V7H26.0096V9ZM24.0096 7H22.0096V5H24.0096V7Z" fill="#ffffff"/>
+                                        </svg>
+                                        Controles
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Modals -->
+        <div class="js-modals modals">
+
+            <!-- Circuit end -->
+            <div class="js-modal modal circuit-end" data-name="circuit-end">
+                <div class="container">
+                    <div class="content">
+                        <button class="js-close close" aria-label="Fechar">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy" alt="">
+                            <span class="icon is-xbox">A</span>
+                        </button>
+
+                        <div class="your-time">
+                            Seu tempo
+                            <br><span class="js-time value">00:00:000</span>
+                        </div>
+
+                        <p class="text best-time">Recorde: <strong class="js-best-time">--:--:---</strong></p>
+
+                        <p class="js-new-record new-record">Novo recorde!</p>
+
+                        <div class="horizontal-group">
+                            <button class="js-button-restart button">
+                                        <svg class="icon icon-restart" width="20" height="24" viewBox="0 0 20 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M17 5L10 10V6C5.58172 6 2 9.58172 2 14C2 18.4183 5.58172 22 10 22C14.4183 22 18 18.4183 18 14H20C20 19.5228 15.5228 24 10 24C4.47715 24 0 19.5228 0 14C0 8.47715 4.47715 4 10 4V0L17 5Z" fill="#ffffff"/>
+                                        </svg>
+                                        Recomeçar
+                                    </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message -->
+            <div class="js-modal modal message" data-name="message">
+                <div class="container">
+                    <div class="content">
+                        <button class="js-close close" aria-label="Fechar">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy" alt="">
+                            <span class="icon is-xbox">A</span>
+                        </button>
+
+                        <div class="js-message-title title"></div>
+                        <p class="js-message-text message-text"></p>
+                        <p class="js-message-signature signature"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="js-modal modal map" data-name="map">
+
+                <button class="js-close close" aria-label="Fechar">
+                    <div class="button-inner">
+                        <div class="icon-container">
+                            <img class="icon is-default" src="ui/close.svg" loading="lazy" alt="">
+                            <span class="icon is-xbox">A</span>
+                        </div>
+                    </div>
+                </button>
+
+                <div class="js-map-container map-container">
+                    <img class="js-texture texture" alt="Mapa">
+                    <div class="js-player player"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Notifications -->
+        <div class="js-notifications notifications">
+            <div class="js-items items"></div>
+        </div>
+
+    </div>
+
+    <script type="module" src="./index.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+.modals .message
+    .content
+        width @css{ min(520px, calc(100vw - 30px)) }
+        max-height calc(100vh - 30px)
+        overflow-y auto
+        text-align center
+        overflow-wrap break-word
+
+        .title
+            margin-top 1em
+
+        .message-text
+            margin-bottom 1em
+            line-height 1.5
+            white-space pre-line
+
+        .signature
+            text-align right
+            font-family "Amatic SC", sans-serif
+            font-weight 700
+            font-size 1.7rem
+
+            &:empty
+                display none

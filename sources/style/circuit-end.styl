@@ -1,0 +1,24 @@
+.circuit-end
+    .content
+        min-width @css{ min(360px, calc(100vw - 30px)) }
+        text-align center
+
+        .your-time
+            margin-top 2.5em
+            margin-bottom 0.5em
+
+            .value
+                font-size 30px
+                font-weight 900
+
+        .new-record
+            display none
+            margin-bottom 0.75em
+            color #d5ff95
+            font-family "Amatic SC", sans-serif
+            font-weight 700
+            font-size 2rem
+
+    &.is-new-record
+        .new-record
+            display block
